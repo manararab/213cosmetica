@@ -190,9 +190,10 @@ p{margin:0}
 .card--rouge{background:#F6E3E1}
 .card .arch{max-width:260px}
 @media (min-width:1024px){ .card .arch{max-width:300px} }
-.card-body{display:flex;flex-direction:column;gap:var(--s2);flex:1}
-.card-body .lead{font-size:var(--fs)}
-.card-foot{display:flex;flex-direction:column;gap:var(--s2);margin-top:auto;padding-top:var(--s1)}
+.card-body{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2);flex:1}
+.card-body .lead{font-size:var(--fs);max-width:340px;margin-inline:auto}
+.card-foot{display:flex;flex-direction:column;align-items:center;align-self:stretch;gap:var(--s2);margin-top:auto;padding-top:var(--s1)}
+.card-foot .btn-block{align-self:stretch}
 .price{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;line-height:1;color:var(--bordeaux)}
 .card--rose .price{color:var(--rose-deep)}
 
@@ -334,7 +335,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
 <section class="hero">
   <div class="container hero-grid">
     <span class="badge rise"><svg class="star" aria-hidden="true"><use href="#star8"/></svg>Gel parfumant intime · Made in France</span>
-    <h1 class="rise">Une fraîcheur délicate, <em class="gold-text">signée rose.</em></h1>
+    <h1 class="rise">Une fraîcheur délicate.</h1>
     <div class="hero-media rise">
       <svg class="hero-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star8"/></svg>
       <div class="arch">
@@ -347,7 +348,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
       <svg class="deco sparkle float" style="top:34%;right:4%;animation-delay:-4s" aria-hidden="true"><use href="#star8"/></svg>
       <svg class="deco sparkle float" style="bottom:6%;left:8%;animation-delay:-3s" aria-hidden="true"><use href="#star8"/></svg>
     </div>
-    <p class="lead rise">Deux gels parfumants intimes, fabriqués en France et testés sous contrôle dermatologique. À vous de choisir : Rose Mystik l’envoûtante ou Musc Tahara l’irrésistible.</p>
+    <p class="lead rise">Deux gels parfumants intimes, fabriqués en France et testés sous contrôle dermatologique. À vous de choisir : Rose Mystik l’envoûtante ou Musc blanc Tahara l’irrésistible.</p>
     <div class="hero-actions rise">
       <a href="#commande" class="btn btn-primary glow">Je commande maintenant</a>
       <a href="#parfums" class="btn btn-outline">Découvrir les parfums</a>
@@ -389,10 +390,10 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
         </div>
       </article>
       <article class="card card--rose reveal">
-        <div class="arch"><div class="arch-inner"><img src="{% static 'commandes/musc-blanc.jpg' %}" alt="Gel parfumant Musc Tahara, tube rose" loading="lazy"></div></div>
+        <div class="arch"><div class="arch-inner"><img src="{% static 'commandes/musc-blanc.jpg' %}" alt="Gel parfumant Musc blanc Tahara, tube rose" loading="lazy"></div></div>
         <div class="card-body">
           <span class="label">L’irrésistible</span>
-          <h3>Musc Tahara</h3>
+          <h3>Musc blanc Tahara</h3>
           <p class="lead">Une note douce et poudrée, légère et délicate, pour se sentir bien toute la journée.</p>
           <div class="card-foot">
             <span class="price" data-da="{{ prices.rose }}">{{ prices.rose }} DA</span>
@@ -407,7 +408,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
       <div>
         <span class="label">Offre duo</span>
         <h3>Les deux parfums ensemble</h3>
-        <p>Un pour chaque humeur — Rose Mystik et Musc Tahara.</p>
+        <p>Un pour chaque humeur — Rose Mystik et Musc blanc Tahara.</p>
       </div>
       <div class="duo-buy">
         <span class="price" data-da="{{ prices.duo }}">{{ prices.duo }} DA</span>
@@ -449,8 +450,8 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
         <div class="form-title">Votre parfum</div>
         <div class="pills">
           <button type="button" class="pill on" data-pill="rouge">Rose Mystik</button>
-          <button type="button" class="pill" data-pill="rose">Musc Tahara</button>
-          <button type="button" class="pill" data-pill="duo">Le Duo (Rose Mystik + Musc Tahara)</button>
+          <button type="button" class="pill" data-pill="rose">Musc blanc Tahara</button>
+          <button type="button" class="pill" data-pill="duo">Le Duo (Rose Mystik + Musc blanc Tahara)</button>
         </div>
         {% for error in form.parfum.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
         {% for error in form.quantite.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
@@ -513,7 +514,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
       <h2>Questions fréquentes</h2>
     </div>
     <details open><summary>Comment je paie ?</summary><p>Vous payez en espèces au livreur, à la réception de votre colis. Aucun paiement en ligne.</p></details>
-    <details><summary>En combien de temps je reçois ma commande ?</summary><p>Comptez [X] jours selon votre wilaya. Nous vous appelons avant l’envoi pour confirmer.</p></details>
+    <details><summary>En combien de temps je reçois ma commande ?</summary><p>Comptez 2 à 4 jours selon votre wilaya. Nous vous appelons avant l’envoi pour confirmer.</p></details>
     <details><summary>Le colis est-il discret ?</summary><p>Oui, le produit est envoyé dans un emballage neutre, sans mention du contenu.</p></details>
   </div>
 </section>
@@ -545,7 +546,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
   })();
 
   // Choix du parfum, quantité et résumé
-  const noms = { rouge: 'Rose Mystik', rose: 'Musc Tahara', duo: 'Le Duo (Rose Mystik + Musc Tahara)' };
+  const noms = { rouge: 'Rose Mystik', rose: 'Musc blanc Tahara', duo: 'Le Duo (Rose Mystik + Musc blanc Tahara)' };
   // Les champs cachés générés par Django s'appellent id="id_parfum" / id="id_quantite" :
   // on les retrouve par leur nom pour que le choix soit bien envoyé avec la commande.
   const parfumInput = document.querySelector('input[name="parfum"]');

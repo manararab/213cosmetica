@@ -4,7 +4,7 @@ from .shipping import DELIVERY_CHOICES, HOME
 
 
 class Commande(models.Model):
-    PARFUMS = [("rouge", "Rose Mystik"), ("rose", "Musc Tahara"), ("duo", "Le Duo (Rose Mystik + Musc Tahara)")]
+    PARFUMS = [("rouge", "Rose Mystik"), ("rose", "Musc blanc Tahara"), ("duo", "Le Duo (Rose Mystik + Musc blanc Tahara)")]
 
     parfum = models.CharField(max_length=10, choices=PARFUMS)
     quantite = models.PositiveIntegerField(default=1)
