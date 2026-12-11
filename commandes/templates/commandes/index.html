@@ -2,404 +2,633 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>213 Cosmetica — gels parfumants intimes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
-:root{--ink:#3B1420;--red:#A8102C;--muted:#7A4552;--blush:#FFF5F6;--pink:#FBE1E8;--line:#EBC4CF}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--blush);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden}
-a{color:var(--red)}
-.serif{font-family:'Playfair Display',serif}
-.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
-.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
-.btn{display:inline-block;text-decoration:none;border-radius:999px;font-weight:700;border:none;font:inherit;font-weight:700;cursor:pointer}
-.btn-red{background:var(--red);color:#fff;padding:18px 34px;font-size:17px}
-.btn-dark{background:var(--ink);color:#fff;padding:14px 26px;font-size:15px}
-.btn-line{border:1.5px solid var(--ink);color:var(--ink);padding:17px 30px;font-size:17px;font-weight:500}
-@keyframes fl{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(6deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* =========================================================
+   1. Variables : couleurs + système d'espacement unique
+   ========================================================= */
+:root{
+  --bordeaux:#4A0E1C; --bordeaux-2:#6B1A2C; --ink:#2E0A13; --muted:#76545C;
+  --gold:#C9A45C; --gold-light:#EBD9A8; --gold-deep:#8C6B2A;
+  --cream:#FBF3EE; --cream-2:#F4E4DA; --rose-soft:#F8E4E8; --rose:#E7A3B5; --rose-deep:#9C3E61;
+  --line:#E9D6CB; --white:#fff;
+
+  /* espacements : base 16px et ses multiples */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s6:48px;
+
+  --container:1120px;
+  --gutter:20px;       /* 32px dès 768px */
+  --section:64px;      /* 104px dès 1024px */
+  --pad:24px;          /* padding des cartes : 40px dès 1024px */
+  --radius:24px;
+  --pill:999px;
+  --control:52px;      /* hauteur des boutons et champs */
+
+  --h1:clamp(40px,9vw,84px);
+  --h2:clamp(32px,6vw,56px);
+  --h3:clamp(26px,5vw,40px);
+  --fs:16px; --fs-lead:16px; --fs-small:14px; --fs-label:12px;
+
+  --arch:50% 50% var(--radius) var(--radius) / 40% 40% var(--radius) var(--radius);
+  --bar:0px;           /* hauteur réservée à la barre mobile */
+}
+@media (min-width:768px){ :root{ --gutter:32px; } }
+@media (min-width:1024px){ :root{ --section:104px; --pad:40px; --fs:17px; --fs-lead:18px; } }
+
+/* =========================================================
+   2. Base
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 var(--fs)/1.6 'DM Sans',system-ui,sans-serif;padding-bottom:var(--bar)}
+img,video{display:block;max-width:100%}
+svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;color:var(--bordeaux)}
+h1{font-size:var(--h1);line-height:1}
+h2{font-size:var(--h2);text-wrap:balance}
+h3{font-size:var(--h3)}
+p{margin:0}
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--section)}
+.label{display:block;font-size:var(--fs-label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep)}
+.lead{font-size:var(--fs-lead);color:var(--muted)}
+.section-head{display:grid;gap:var(--s1);text-align:center;justify-items:center;margin-bottom:var(--s4)}
+.section-head p{max-width:560px;color:var(--muted)}
+@media (min-width:1024px){ .section-head{margin-bottom:var(--s6)} }
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Texte doré animé */
+.gold-text{font-style:italic;background:linear-gradient(100deg,#7A5A1E 0%,#B08A3E 28%,#E2C27A 50%,#B08A3E 72%,#7A5A1E 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:var(--control);padding:0 var(--s4);border:1.5px solid transparent;border-radius:var(--pill);font:700 16px/1.2 'DM Sans',sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:transform .25s,background-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--bordeaux);color:var(--white)}
+.btn-primary:hover{background:var(--bordeaux-2)}
+.btn-outline{background:transparent;color:var(--bordeaux);border-color:var(--bordeaux)}
+.btn-gold{background:var(--gold);color:var(--bordeaux)}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-block{width:100%}
+.glow{animation:glow 2.6s ease-in-out infinite}
+
+/* Étoile à 8 branches */
+.star{display:inline-block;flex:none;width:1em;height:1em;fill:currentColor}
+.deco,.hero-star,.duo-star{fill:currentColor;height:auto;aspect-ratio:1}
+.hero-star,.duo-star{max-width:none}
+
+/* Arche (vidéo + photos) avec fine bordure dorée décalée */
+.arch{position:relative;width:100%;margin:10px auto}
+.arch::after{content:'';position:absolute;inset:-10px;border:1px solid var(--gold);border-radius:var(--arch);pointer-events:none}
+.arch-inner{position:relative;aspect-ratio:4/5;border-radius:var(--arch);overflow:hidden;background:var(--cream-2);box-shadow:0 30px 60px -30px rgba(74,14,28,.45)}
+.arch-inner img,.arch-inner video{width:100%;height:100%;object-fit:cover;display:block}
+.card .arch-inner img{object-position:50% 44%}
+
+/* Bords festonnés */
+.scallop-top,.scallop-bottom{position:relative}
+.scallop-top::before,.scallop-bottom::after{content:'';position:absolute;left:0;right:0;height:12px;background-size:24px 12px;background-repeat:repeat-x;pointer-events:none}
+.scallop-top::before{top:-11px;background-image:radial-gradient(circle at 12px 12px,var(--scallop) 11.5px,transparent 12px)}
+.scallop-bottom::after{bottom:-11px;background-image:radial-gradient(circle at 12px 0,var(--scallop) 11.5px,transparent 12px)}
+
+/* Animations */
+@keyframes shine{to{background-position:-200% center}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(201,164,92,.55)}50%{box-shadow:0 0 0 10px rgba(201,164,92,0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(8deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(168,16,44,.35)}50%{box-shadow:0 0 0 12px rgba(168,16,44,0)}}
-.fl{animation:fl 6s ease-in-out infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.float{animation:float 6s ease-in-out infinite}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.cta{animation:glow 2.4s ease-in-out infinite;transition:transform .25s}
-.cta:hover,.lift:hover{transform:translateY(-4px)}
-.lift{transition:transform .35s,box-shadow .35s}
-.lift:hover{box-shadow:0 24px 50px -20px rgba(168,16,44,.35)}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
 
-/* Bandeau + header */
-.topbar{background:var(--ink);color:#FFE9EE;font-size:14px;text-align:center;padding:10px 16px}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
-.logo b{font-family:'Playfair Display',serif;font-size:32px;font-style:italic;color:var(--red)}
-.logo span{font-size:20px;color:var(--muted)}
-nav{display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:15px}
-nav a{color:var(--ink);text-decoration:none}
-nav a.btn{color:#fff;background:var(--red);padding:12px 22px}
+/* =========================================================
+   3. Bandeau + header
+   ========================================================= */
+.topbar{background:var(--bordeaux);color:var(--cream);font-size:var(--fs-label);letter-spacing:.04em;text-align:center;padding:var(--s1) var(--gutter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .star{color:var(--gold);width:10px;height:10px;vertical-align:-1px;margin-inline:var(--s1)}
+.header{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding-block:var(--s2)}
+.logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:26px;line-height:1;color:var(--bordeaux);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--gold-deep)}
+.nav{display:flex;align-items:center;gap:var(--s3)}
+.nav a:not(.btn){display:none;font-size:15px;text-decoration:none;color:var(--ink)}
+.nav a:not(.btn):hover{color:var(--bordeaux)}
+.nav .btn{min-height:44px;padding:0 var(--s3);font-size:15px}
+@media (min-width:768px){ .nav a:not(.btn){display:inline} .logo{font-size:30px} }
 
-/* Hero */
-.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:40px;padding-bottom:80px}
-.hero-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px}
-.badge{align-self:flex-start;background:var(--pink);color:var(--red);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
-h1{margin:0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(44px,6vw,76px);line-height:1.02}
-h1 em,h2 em{color:var(--red)}
-.lead{margin:0;font-size:19px;line-height:1.6;color:var(--muted);max-width:480px}
-.row{display:flex;gap:14px;flex-wrap:wrap}
-.checks{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding-top:8px}
-.hero-visual{flex:1 1 420px;min-width:0;display:flex;justify-content:center;position:relative}
-.ring{position:absolute;width:min(520px,92%);aspect-ratio:1;border:1.5px dashed #E8A3B6;border-radius:50%;top:-10px;animation:spin 18s linear infinite}
-.arch{width:min(420px,84%);aspect-ratio:4/5.2;border-radius:220px 220px 32px 32px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(168,16,44,.45);position:relative;border:8px solid #fff;animation-delay:.2s}
-.arch img,.arch video{width:100%;height:100%;object-fit:cover;display:block}
-.deco{position:absolute}
-.chip{position:absolute;bottom:40px;left:2%;background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 16px 40px -18px rgba(59,20,32,.4);animation-duration:7s}
-.chip b{display:block;font-family:'Playfair Display',serif;font-size:26px;color:var(--red);font-weight:500}
-.chip span{font-size:13px;color:var(--muted)}
+/* =========================================================
+   4. Hero
+   ========================================================= */
+.hero{position:relative;overflow:hidden;padding-top:var(--s3);padding-bottom:var(--section)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:var(--s3)}
+.badge{display:inline-flex;align-items:center;gap:var(--s1);background:var(--white);border:1px solid var(--line);border-radius:var(--pill);padding:var(--s1) var(--s2);font-size:var(--fs-label);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bordeaux)}
+.badge .star{color:var(--gold)}
+.hero h1 em{display:block}
+.hero-media{position:relative;width:100%;max-width:300px;justify-self:center}
+.hero-star{display:none;position:absolute;left:50%;top:50%;width:138%;height:auto;translate:-50% -50%;color:var(--gold);opacity:.24;z-index:0;animation:spin 60s linear infinite;pointer-events:none}
+.hero-media .arch{z-index:1}
+.deco{position:absolute;z-index:2;pointer-events:none}
+.petal{width:18px;color:var(--rose)}
+.sparkle{width:14px;color:var(--gold)}
+.hero .lead{max-width:520px}
+.hero-actions{display:flex;flex-direction:column;gap:var(--s2);width:100%}
+.hero-actions .btn{width:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:440px;padding-top:var(--s1)}
+.stat{display:grid;gap:4px;padding-inline:var(--s1)}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,8vw,44px);line-height:1;color:var(--bordeaux)}
+.stat span{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-/* Défilement */
-.marquee{background:var(--red);color:#FFE9EE;padding:18px 0;overflow:hidden;white-space:nowrap}
-.marquee div{display:inline-flex;gap:48px;font-family:'Playfair Display',serif;font-style:italic;font-size:26px;padding-right:48px;animation:mq 30s linear infinite}
+@media (min-width:768px){
+  .hero-actions{flex-direction:row;justify-content:center;width:auto}
+  .hero-actions .btn{width:auto}
+  .hero-media{max-width:360px}
+  .hero-star{display:block}
+  .petal{width:26px} .sparkle{width:20px}
+}
+@media (min-width:1024px){
+  .hero{padding-top:var(--s6)}
+  .hero-grid{
+    grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+    grid-template-rows:1fr auto auto auto auto auto 1fr;
+    grid-template-areas:". media" "badge media" "title media" "lead media" "actions media" "stats media" ". media";
+    justify-items:start;text-align:left;column-gap:var(--s6);row-gap:var(--s3)
+  }
+  .hero .badge{grid-area:badge}
+  .hero h1{grid-area:title}
+  .hero-media{grid-area:media;max-width:420px;align-self:center}
+  .hero .lead{grid-area:lead}
+  .hero-actions{grid-area:actions;justify-content:flex-start}
+  .stats{grid-area:stats}
+  .stat:first-child{padding-left:0}
+}
 
-/* Parfums */
-section{scroll-margin-top:20px}
-.head{text-align:center;margin-bottom:56px}
-h2{margin:12px 0 0;font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(36px,4.5vw,54px);line-height:1.05}
-.cards{display:flex;flex-wrap:wrap;gap:32px}
-.card{flex:1 1 360px;min-width:0;border-radius:36px;padding:44px;display:flex;gap:36px;align-items:center;align-content:flex-start;justify-content:center;text-align:center;flex-wrap:wrap}
-.photo{position:relative;flex:0 1 auto;width:100%;max-width:320px;margin:10px;aspect-ratio:4/5}
-.photo::after{content:'';position:absolute;inset:-10px;border:1px solid #B48A3E;border-radius:170px 170px 30px 30px;pointer-events:none}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block;border-radius:160px 160px 20px 20px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(168,16,44,.4)}
-.notes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.notes span{background:var(--pink);color:#8C1F45;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:500}
-.card-text{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:12px}
-.card-text h3{margin:0;font-family:'Playfair Display',serif;font-size:38px;font-weight:500}
-.card-text p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
-.price{font-family:'Playfair Display',serif;font-size:30px}
-.duo{margin-top:32px;background:var(--ink);color:#FFE9EE;border-radius:36px;padding:40px 44px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+/* =========================================================
+   5. Bande qui défile
+   ========================================================= */
+.marquee{--scallop:var(--bordeaux);background:var(--bordeaux);color:var(--cream);overflow:hidden;white-space:nowrap;padding-block:var(--s2)}
+.marquee-track{display:inline-flex;align-items:center;gap:var(--s3);padding-right:var(--s3);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;animation:marquee 32s linear infinite}
+.marquee .star{color:var(--gold);width:14px;height:14px}
+@media (min-width:1024px){ .marquee-track{font-size:28px;gap:var(--s6);padding-right:var(--s6)} }
 
-/* Avantages */
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
-.feature{background:#fff;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
-.feature .ico{width:56px;height:56px;border-radius:18px;background:var(--pink);display:flex;align-items:center;justify-content:center}
-.feature h3{margin:0;font-size:19px}
-.feature p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+/* =========================================================
+   6. Parfums + duo
+   ========================================================= */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+@media (min-width:768px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.card{display:flex;flex-direction:column;gap:var(--s3);padding:var(--pad);border-radius:var(--radius);background:var(--white);border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(74,14,28,.4)}
+.card--rouge{background:#F6E3E1}
+.card .arch{max-width:260px}
+@media (min-width:1024px){ .card .arch{max-width:300px} }
+.card-body{display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.card-body .lead{font-size:var(--fs)}
+.card-foot{display:flex;flex-direction:column;gap:var(--s2);margin-top:auto;padding-top:var(--s1)}
+.price{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:36px;line-height:1;color:var(--bordeaux)}
+.card--rose .price{color:var(--rose-deep)}
 
-/* Commande */
-.order{background:var(--pink);padding:100px 24px}
-.order-in{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:48px}
-.order-text{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:18px}
-.box{flex:1 1 420px;min-width:0;background:#fff;border-radius:32px;padding:36px;box-shadow:0 30px 70px -40px rgba(168,16,44,.5)}
-form{display:flex;flex-direction:column;gap:18px}
-.pills{display:flex;gap:10px;flex-wrap:wrap}
-.pill{min-height:44px;padding:12px 22px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:all .25s;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.pill.on{background:var(--red);color:#fff;border-color:var(--red)}
-.qty{display:flex;align-items:center;gap:6px;background:var(--blush);border-radius:999px;padding:4px}
-.qty button{width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:20px;cursor:pointer;color:var(--ink)}
+.duo{--scallop:var(--bordeaux);margin-top:var(--s4);display:flex;flex-direction:column;gap:var(--s3);padding:var(--pad);border-radius:var(--radius);background:var(--bordeaux);color:var(--cream);overflow:hidden;position:relative}
+.duo .label{color:var(--gold)}
+.duo h3{color:var(--cream);margin-top:var(--s1)}
+.duo p{color:var(--cream-2);margin-top:var(--s1)}
+.duo-buy{display:flex;flex-direction:column;gap:var(--s2)}
+.duo .price{color:var(--gold-light);font-size:44px}
+.duo-star{position:absolute;right:-40px;top:-40px;width:180px;color:var(--gold);opacity:.12;animation:spin 50s linear infinite;pointer-events:none}
+@media (min-width:768px){
+  .duo{flex-direction:row;align-items:center;justify-content:space-between}
+  .duo-buy{flex-direction:row;align-items:center;gap:var(--s3)}
+}
+
+/* =========================================================
+   8. Avantages
+   ========================================================= */
+.features{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+@media (min-width:768px){ .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)} }
+@media (min-width:1024px){ .features{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.feature{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px var(--s2);align-items:start;padding:var(--pad);border-radius:var(--radius);background:var(--white);border:1px solid var(--line)}
+.feature .ico{grid-row:1/3;width:48px;height:48px;border-radius:var(--s2);background:var(--rose-soft);display:flex;align-items:center;justify-content:center;color:var(--bordeaux)}
+.feature h3{font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;line-height:1.3;color:var(--ink)}
+.feature p{font-size:var(--fs-small);color:var(--muted)}
+@media (min-width:1024px){
+  .feature{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .feature .ico{grid-row:auto}
+}
+
+/* =========================================================
+   7. Commande
+   ========================================================= */
+.order{--scallop:var(--rose-soft);background:var(--rose-soft)}
+.order-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "box" "text";gap:var(--s4)}
+.order-head{grid-area:head;display:grid;gap:var(--s1)}
+.order-text{grid-area:text;display:grid;gap:var(--s3);align-content:start}
+.order-box{grid-area:box;min-width:0}
+@media (min-width:1024px){
+  .order-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:auto 1fr;grid-template-areas:"head box" "text box";column-gap:var(--s6);row-gap:var(--s3)}
+}
+.steps{display:grid;gap:var(--s2);padding:0;margin:0;list-style:none}
+.steps li{display:flex;align-items:center;gap:var(--s2)}
+.steps b{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--white);border:1px solid var(--gold);font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--bordeaux)}
+.box{background:var(--white);border-radius:var(--radius);padding:var(--pad);box-shadow:0 30px 70px -40px rgba(74,14,28,.5)}
+
+form{display:flex;flex-direction:column;gap:var(--s2)}
+.form-title{font-weight:700;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.pill{flex:1 1 auto;min-height:var(--control);padding:var(--s1) var(--s2);border-radius:var(--pill);border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:700 15px/1.25 'DM Sans',sans-serif;white-space:normal;text-align:center;cursor:pointer;transition:all .25s}
+.pill.on{background:var(--bordeaux);border-color:var(--bordeaux);color:var(--white)}
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.qty{display:flex;align-items:center;gap:4px;background:var(--cream);border-radius:var(--pill);padding:4px}
+.qty button{width:44px;height:44px;border-radius:50%;border:none;background:var(--white);font-size:20px;color:var(--ink);cursor:pointer}
 .qty output{min-width:32px;text-align:center;font-weight:700;font-size:18px}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;flex:1 1 160px}
-input{padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);font:inherit;font-size:16px;background:#FFFBFC}
-input:focus{outline:2px solid var(--red);outline-offset:1px}
-.summary{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:16px;font-size:15px;color:var(--muted)}
+label{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-small);font-weight:500}
+input,select{width:100%;min-height:var(--control);padding:0 var(--s2);border-radius:var(--s2);border:1.5px solid var(--line);background:#FFFCFA;color:var(--ink);font:inherit;font-size:16px}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234A0E1C' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+input:focus,select:focus{outline:2px solid var(--bordeaux);outline-offset:1px}
+select:disabled{color:var(--muted);opacity:.7}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+
+.field-error{font-size:13px;color:#B3261E}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);border-top:1px dashed var(--line);padding-top:var(--s2);font-size:15px;color:var(--muted)}
 .summary b{color:var(--ink)}
-.merci{text-align:center;padding:40px 10px;display:flex;flex-direction:column;gap:14px;align-items:center}
-.merci .ok{width:72px;height:72px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center}
+.delivery-options{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+@media (min-width:480px){ .delivery-options{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.delivery-option{flex-direction:row;align-items:center;gap:var(--s1);min-height:var(--control);padding:var(--s1) var(--s2);border:1.5px solid var(--line);border-radius:var(--s2);background:#FFFCFA;cursor:pointer;font-size:15px}
+.delivery-option:has(input:checked){border-color:var(--bordeaux);background:var(--cream)}
+.delivery-option input{width:auto;min-height:0;accent-color:var(--bordeaux)}
+.order-recap{display:grid;gap:var(--s1);background:var(--cream);border:1px solid var(--gold);border-radius:var(--s2);padding:var(--s2)}
+.order-recap p{display:flex;justify-content:space-between;gap:var(--s2);font-size:15px;color:var(--muted)}
+.order-recap strong{color:var(--ink);text-align:right}
+.order-recap .grand-total{align-items:baseline;border-top:1px dashed var(--gold);padding-top:var(--s1);margin-top:4px;font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--bordeaux)}
+.order-recap .grand-total strong{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1;letter-spacing:0;color:var(--bordeaux)}
+.form-note{text-align:center;font-size:13px;color:var(--muted)}
+.merci{display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center;padding-block:var(--s3)}
+.merci .ok{width:72px;height:72px;border-radius:50%;background:var(--bordeaux);display:flex;align-items:center;justify-content:center}
+.merci-total{font-size:18px;font-weight:700;color:var(--bordeaux)}
 
-/* FAQ */
-.faq{max-width:820px;margin:0 auto;padding:100px 24px}
-details{background:#fff;border-radius:22px;margin-bottom:14px;overflow:hidden}
-summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:22px 26px;font-size:17px;font-weight:700;cursor:pointer}
+/* =========================================================
+   10. FAQ + footer
+   ========================================================= */
+.faq{max-width:760px}
+details{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:var(--s1);overflow:hidden}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);min-height:var(--control);padding:var(--s2) var(--s3);font-weight:700;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--red);font-size:24px;line-height:1}
+summary::after{content:'+';flex:none;color:var(--gold-deep);font-size:24px;line-height:1}
 details[open] summary::after{content:'−'}
-details p{margin:0;padding:0 26px 22px;font-size:15px;line-height:1.6;color:var(--muted)}
+details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
 
-footer{background:var(--ink);color:#F3CDD7;padding:56px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-footer .logo b{color:#fff}
-footer .logo span{color:#F3CDD7}
-/* Anti-debordement */
-html,body{overflow-x:hidden;max-width:100%}
-img,svg{max-width:100%}
-
-/* ===== Mobile et petite tablette ===== */
-@media (max-width:768px){
-  body{font-size:16px}
-  .wrap{padding-left:18px;padding-right:18px}
-  .topbar{font-size:11px;line-height:1.5;padding:8px 18px;text-wrap:balance}
-  .kicker,.badge,.chip span{font-size:11px}
-  h1{font-size:44px;line-height:1.06}
-  h2{font-size:34px;line-height:1.1;text-wrap:balance}
-
-  header{flex-wrap:nowrap;gap:12px;padding-top:12px;padding-bottom:12px}
-  .logo b{font-size:24px;white-space:nowrap}
-  nav a:not(.btn){display:none}
-  nav a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-size:14px}
-
-  .hero{gap:32px;padding-top:24px;padding-bottom:56px}
-  .hero-text{flex-basis:100%;gap:16px}
-  .badge{padding:7px 14px;letter-spacing:.08em}
-  .lead{font-size:16px;max-width:none}
-  .hero .row{gap:10px}
-  .hero .btn,form .btn,.merci .btn{width:100%;text-align:center;min-height:48px;font-size:16px}
-  .hero .btn{padding:14px 18px}
-  .checks{gap:6px 16px;font-size:13px;padding-top:0}
-  .hero-visual{flex-basis:100%}
-  .ring{width:min(300px,92%)}
-  .arch{width:min(300px,84%);border-width:6px;border-radius:140px 140px 24px 24px}
-  .deco{scale:.5}
-  .chip{bottom:-18px;left:0;padding:10px 14px;border-radius:16px}
-
-  .marquee{padding:12px 0}
-  .marquee div{font-size:20px;gap:24px;padding-right:24px}
-
-  #parfums{padding-top:56px!important;padding-bottom:28px!important}
-  #pourquoi{padding-top:28px!important;padding-bottom:56px!important}
-  .head{margin-bottom:28px}
-  .cards{gap:16px}
-  .card{flex-basis:100%;padding:24px;gap:20px;border-radius:24px;justify-content:center;text-align:center}
-  .photo{max-width:260px}
-  .card-text{flex-basis:100%;gap:10px}
-  .card-text h3{font-size:34px;line-height:1.1}
-  .card-text p{font-size:15px}
-  .price{font-size:28px}
-  .card .btn,.duo .btn{width:100%;padding:14px 12px!important;min-height:48px;text-align:center;font-size:16px}
-  .duo{margin-top:16px;padding:24px;gap:16px;border-radius:24px;justify-content:center;text-align:center}
-  .duo>div{width:100%}
-  .duo .row{justify-content:center;gap:12px!important}
-  .duo .kicker+.serif{font-size:28px!important;line-height:1.15}
-  .duo .row .serif{font-size:32px!important}
-  .duo span:last-child:not(.serif){font-size:15px!important}
-
-  .features{grid-template-columns:1fr;gap:12px}
-  .feature{display:grid;grid-template-columns:48px 1fr;padding:20px 24px;gap:4px 16px;border-radius:20px}
-  .feature .ico{width:48px;height:48px;border-radius:14px;grid-row:1/3}
-  .feature h3{font-size:18px}
-
-  .order{padding:56px 18px}
-  .order-in{gap:28px}
-  .order-text,.box{flex-basis:100%}
-  .order-text{gap:12px}
-  .order-text p{font-size:16px!important}
-  .box{padding:24px;border-radius:24px}
-  form{gap:16px}
-  form>label{flex:none}
-  form .row label{flex:1 1 100%}
-  .pills{gap:6px}
-  .pill{flex:1 1 auto;min-height:48px;padding:10px 8px;font-size:14px;white-space:nowrap}
-  .qty button{width:48px;height:48px}
-  input{width:100%;min-height:48px;font-size:16px}
-  .merci{padding:16px 0}
-
-  .faq{padding:56px 18px}
-  .faq h2{margin-bottom:24px!important}
-  details{border-radius:18px;margin-bottom:10px}
-  summary{padding:18px 24px;font-size:16px}
-  details p{padding:0 24px 20px}
-
-  footer{padding:40px 0}
-  footer .wrap{flex-direction:column;gap:18px;text-align:center}
-  footer .row{flex-direction:column;align-items:center;gap:8px!important}
+.footer{--scallop:var(--bordeaux);background:var(--bordeaux);color:var(--cream-2);padding-block:var(--s6)}
+.footer .container{display:flex;flex-direction:column;align-items:center;gap:var(--s2);text-align:center}
+.footer .logo{color:var(--cream)}
+.footer .logo span{color:var(--gold)}
+.footer-links{display:flex;flex-direction:column;gap:var(--s1);font-size:15px}
+.footer small{font-size:var(--fs-label);opacity:.7}
+@media (min-width:768px){
+  .footer .container{flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:left}
+  .footer-links{flex-direction:row;gap:var(--s3)}
+  .footer small{flex-basis:100%;text-align:center}
 }
 
-/* ===== Petits telephones ===== */
-@media (max-width:480px){
-  h1{font-size:clamp(38px,10.8vw,44px)}
-  h2{font-size:clamp(30px,8.4vw,34px)}
-  .lead,.order-text p{font-size:15px!important}
-  .badge{font-size:11px;letter-spacing:.03em;padding:7px 12px}
-  nav a.btn{padding:0 16px}
-  .chip b{font-size:26px;line-height:1.2}
-}
+/* =========================================================
+   11. Barre fixe mobile
+   ========================================================= */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:rgba(251,243,238,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -20px rgba(74,14,28,.4);transition:transform .3s ease}
+.mbar.is-hidden{transform:translateY(110%)}
+.mbar-price{display:grid;line-height:1.1}
+.mbar-price small{font-size:var(--fs-label);color:var(--muted)}
+.mbar-price b{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--bordeaux)}
+.mbar .btn{padding:0 var(--s3)}
+@media (max-width:767px){ :root{ --bar:calc(76px + env(safe-area-inset-bottom)); } }
+@media (min-width:768px){ .mbar{display:none} }
 </style>
 </head>
 <body>
 
-<div class="topbar">Livraison dans toutes les wilayas · Paiement à la livraison</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star8" viewBox="0 0 24 24"><path d="M12 .5L13.99 7.2 20.13 3.87 16.8 10.01 23.5 12 16.8 13.99 20.13 20.13 13.99 16.8 12 23.5 10.01 16.8 3.87 20.13 7.2 13.99.5 12 7.2 10.01 3.87 3.87 10.01 7.2Z"/></symbol>
+  <symbol id="petal" viewBox="0 0 24 24"><path d="M12 2C6.5 7 6.5 15 12 22C17.5 15 17.5 7 12 2Z"/></symbol>
+</svg>
 
-<header class="wrap">
-  <a href="#" class="logo"><b>213 Cosmetica</b></a>
-  <nav>
+<!-- 1. Bandeau -->
+<div class="topbar">Livraison partout en Algérie<svg class="star" aria-hidden="true"><use href="#star8"/></svg>Paiement à la livraison</div>
+
+<!-- 2. Header -->
+<header class="container header">
+  <a href="#" class="logo">213 <span>Cosmetica</span></a>
+  <nav class="nav" aria-label="Menu principal">
     <a href="#parfums">Les parfums</a>
-    <a href="#pourquoi">Pourquoi nous</a>
     <a href="#faq">Questions</a>
-    <a href="#commande" class="btn">Commander</a>
+    <a href="#commande" class="btn btn-primary">Commander</a>
   </nav>
 </header>
 
-<section class="wrap hero">
-  <div class="hero-text rise">
-    <span class="badge">Gel parfumant intime · Made in France</span>
-    <h1>Une fraîcheur délicate,<br><em>signée rose.</em></h1>
-    <p class="lead">Deux gels parfumants intimes, fabriqués en France et testés sous contrôle dermatologique. À vous de choisir : Rose Mystik l’envoûtante ou le rose irrésistible.</p>
-    <div class="row">
-      <a href="#commande" class="btn btn-red cta">Je commande maintenant</a>
-      <a href="#parfums" class="btn btn-line">Découvrir les parfums</a>
+<main>
+<!-- 3. Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <span class="badge rise"><svg class="star" aria-hidden="true"><use href="#star8"/></svg>Gel parfumant intime · Made in France</span>
+    <h1 class="rise">Une fraîcheur délicate, <em class="gold-text">signée rose.</em></h1>
+    <div class="hero-media rise">
+      <svg class="hero-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star8"/></svg>
+      <div class="arch">
+        <div class="arch-inner">
+          <video id="videoAccueil" src="{% static 'commandes/accueil.mp4' %}" poster="{% static 'commandes/accueil-poster.jpg' %}" autoplay muted loop playsinline preload="auto" aria-label="Vidéo du gel parfumant"></video>
+        </div>
+      </div>
+      <svg class="deco petal float" style="top:8%;left:2%" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="deco petal float" style="bottom:14%;right:2%;animation-delay:-2s;color:var(--bordeaux)" aria-hidden="true"><use href="#petal"/></svg>
+      <svg class="deco sparkle float" style="top:34%;right:4%;animation-delay:-4s" aria-hidden="true"><use href="#star8"/></svg>
+      <svg class="deco sparkle float" style="bottom:6%;left:8%;animation-delay:-3s" aria-hidden="true"><use href="#star8"/></svg>
     </div>
-    <div class="checks"><span>✓ Paiement à la livraison</span><span>✓ 30 ml</span><span>✓ Emballage discret</span></div>
-  </div>
-  <div class="hero-visual">
-    <div class="ring"></div>
-    <div class="arch rise"><video id="videoAccueil" src="{% static 'commandes/accueil.mp4' %}" poster="{% static 'commandes/accueil-poster.jpg' %}" autoplay muted loop playsinline preload="auto" aria-label="Vidéo du gel parfumant"></video></div>
-    <svg class="deco fl" style="top:30px;left:6%;width:42px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 7 6.5 15 12 22C17.5 15 17.5 7 12 2Z" fill="#F7B8CB"/></svg>
-    <svg class="deco fl" style="bottom:70px;right:4%;width:34px;animation-delay:-2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 7 6.5 15 12 22C17.5 15 17.5 7 12 2Z" fill="#A8102C" opacity=".8"/></svg>
-    <svg class="deco fl" style="top:44%;right:10%;width:26px;animation-delay:-4s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z" fill="#B48A3E"/></svg>
-    <svg class="deco fl" style="bottom:20px;left:12%;width:22px;animation-delay:-3s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z" fill="#E8A3B6"/></svg>
-    <div class="chip fl"><b>30 ml</b><span>format sac à main</span></div>
+    <p class="lead rise">Deux gels parfumants intimes, fabriqués en France et testés sous contrôle dermatologique. À vous de choisir : Rose Mystik l’envoûtante ou Musc Tahara l’irrésistible.</p>
+    <div class="hero-actions rise">
+      <a href="#commande" class="btn btn-primary glow">Je commande maintenant</a>
+      <a href="#parfums" class="btn btn-outline">Découvrir les parfums</a>
+    </div>
+    <div class="stats rise">
+      <div class="stat"><b>30 ml</b><span>format sac</span></div>
+      <div class="stat"><b>2</b><span>parfums</span></div>
+      <div class="stat"><b>69</b><span>wilayas</span></div>
+    </div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true">
-  <div><span>Fraîcheur</span><span>✦</span><span>Douceur</span><span>✦</span><span>Confiance</span><span>✦</span><span>Made in France</span><span>✦</span><span>Testé sous contrôle dermatologique</span><span>✦</span><span>Fraîcheur</span><span>✦</span><span>Douceur</span><span>✦</span><span>Confiance</span><span>✦</span><span>Made in France</span><span>✦</span><span>Testé sous contrôle dermatologique</span><span>✦</span></div>
+<!-- 4. Bande qui défile -->
+<div class="marquee scallop-top scallop-bottom" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Fraîcheur</span><svg class="star"><use href="#star8"/></svg><span>Douceur</span><svg class="star"><use href="#star8"/></svg><span>Confiance</span><svg class="star"><use href="#star8"/></svg><span>Made in France</span><svg class="star"><use href="#star8"/></svg><span>Testé sous contrôle dermatologique</span><svg class="star"><use href="#star8"/></svg>
+    <span>Fraîcheur</span><svg class="star"><use href="#star8"/></svg><span>Douceur</span><svg class="star"><use href="#star8"/></svg><span>Confiance</span><svg class="star"><use href="#star8"/></svg><span>Made in France</span><svg class="star"><use href="#star8"/></svg><span>Testé sous contrôle dermatologique</span><svg class="star"><use href="#star8"/></svg>
+  </div>
 </div>
 
-<section id="parfums" class="wrap" style="padding-top:100px;padding-bottom:60px">
-  <div class="head reveal"><div class="kicker">Deux signatures</div><h2>Choisissez votre parfum</h2></div>
-  <div class="cards">
-    <div class="card lift reveal" style="background:#FCE4E8">
-      <div class="photo"><img src="{% static 'commandes/produit-rouge.jpg' %}" alt="Gel parfumant Rose Mystik, tube rouge" loading="lazy"></div>
-      <div class="card-text">
-        <span class="kicker">L’envoûtante</span>
-        <h3>Rose Mystik</h3>
-        <p>Un parfum de rose intense et mystérieux, pour une sensation de fraîcheur qui dure.</p>
-        <div class="price" style="color:#A8102C">8 800 DA</div>
-        <a href="#commande" class="btn btn-dark" data-choix="rouge" style="align-self:center">Je choisis Rose Mystik</a>
+<!-- 5. Parfums + 6. Duo -->
+<section id="parfums" class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="label">Deux signatures</span>
+      <h2>Choisissez votre parfum</h2>
+    </div>
+    <div class="cards">
+      <article class="card card--rouge reveal">
+        <div class="arch"><div class="arch-inner"><img src="{% static 'commandes/rose-mystik.png' %}" alt="Gel parfumant Rose Mystik, tube rouge" loading="lazy"></div></div>
+        <div class="card-body">
+          <span class="label">L’envoûtante</span>
+          <h3>Rose Mystik</h3>
+          <p class="lead">Un parfum de rose intense et mystérieux, pour une sensation de fraîcheur qui dure.</p>
+          <div class="card-foot">
+            <span class="price" data-da="{{ prices.rouge }}">{{ prices.rouge }} DA</span>
+            <a href="#commande" class="btn btn-primary btn-block" data-choix="rouge">Commander</a>
+          </div>
+        </div>
+      </article>
+      <article class="card card--rose reveal">
+        <div class="arch"><div class="arch-inner"><img src="{% static 'commandes/musc-blanc.jpg' %}" alt="Gel parfumant Musc Tahara, tube rose" loading="lazy"></div></div>
+        <div class="card-body">
+          <span class="label">L’irrésistible</span>
+          <h3>Musc Tahara</h3>
+          <p class="lead">Une note douce et poudrée, légère et délicate, pour se sentir bien toute la journée.</p>
+          <div class="card-foot">
+            <span class="price" data-da="{{ prices.rose }}">{{ prices.rose }} DA</span>
+            <a href="#commande" class="btn btn-primary btn-block" data-choix="rose">Commander</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="duo reveal">
+      <svg class="duo-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star8"/></svg>
+      <div>
+        <span class="label">Offre duo</span>
+        <h3>Les deux parfums ensemble</h3>
+        <p>Un pour chaque humeur — Rose Mystik et Musc Tahara.</p>
       </div>
-    </div>
-    <div class="card lift reveal" style="background:#fff">
-      <div class="photo"><img src="{% static 'commandes/produit-rose.jpg' %}" alt="Gel parfumant Musc Tahara, tube rose" loading="lazy"></div>
-      <div class="card-text">
-        <span class="kicker" style="color:#8C1F45">Le Rose · L’irrésistible</span>
-        <h3>Musc Tahara</h3>
-        <p>Une note douce et poudrée, légère et délicate, pour se sentir bien toute la journée.</p>
-        <div class="notes"><span>Musc</span><span>Douceur</span><span>Fraîcheur</span></div>
-        <div class="price" style="color:#8C1F45">8 800 DA</div>
-        <a href="#commande" class="btn btn-dark" data-choix="rose" style="align-self:center">Je choisis le rose</a>
+      <div class="duo-buy">
+        <span class="price" data-da="{{ prices.duo }}">{{ prices.duo }} DA</span>
+        <a href="#commande" class="btn btn-gold" data-choix="duo">Choisir le duo</a>
       </div>
-    </div>
-  </div>
-  <div class="duo lift reveal">
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <span class="kicker" style="color:#F7B8CB">Offre duo</span>
-      <span class="serif" style="font-size:34px">Les deux parfums ensemble</span>
-      <span style="font-size:16px;color:#F3CDD7">Un pour chaque humeur — Rose Mystik et le rose.</span>
-    </div>
-    <div class="row" style="align-items:center;gap:24px">
-      <span class="serif" style="font-size:40px;color:#fff">17 000 DA</span>
-      <a href="#commande" class="btn" data-choix="duo" style="background:#F7B8CB;color:#3B1420;padding:16px 30px">Je prends le duo</a>
     </div>
   </div>
 </section>
 
-<section id="pourquoi" class="wrap" style="padding-top:60px;padding-bottom:100px">
-  <div class="features">
-    <div class="feature lift reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8102C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z M12 7v6 M9 10h6"/></svg></div><h3>Fabriqué en France</h3><p>Un produit d’origine, avec une formule pensée pour la zone intime.</p></div>
-    <div class="feature lift reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8102C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M9 12l2 2 4-4"/></svg></div><h3>Testé dermatologiquement</h3><p>Testé sous contrôle dermatologique, pour une utilisation en douceur.</p></div>
-    <div class="feature lift reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8102C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3>Format 30 ml</h3><p>Petit tube pratique qui se glisse dans le sac à main.</p></div>
-    <div class="feature lift reveal"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8102C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3z M16 10h3l2 3v4h-5 M7 20a1.5 1.5 0 1 0 0-.01 M17 20a1.5 1.5 0 1 0 0-.01"/></svg></div><h3>Paiement à la livraison</h3><p>Vous payez seulement quand vous recevez votre colis.</p></div>
-  </div>
-</section>
-
-<section id="commande" class="order">
-  <div class="order-in">
+<!-- 7. Commande -->
+<section id="commande" class="order section scallop-top scallop-bottom">
+  <div class="container order-grid">
+    <div class="order-head">
+      <span class="label">Commande en 1 minute</span>
+    </div>
     <div class="order-text">
-      <span class="kicker">Commande en 1 minute</span>
-      <h2 style="margin:0">Recevez-le <em>chez vous.</em></h2>
-      <p style="margin:0;font-size:17px;line-height:1.6;color:#7A4552">Remplissez le formulaire, nous vous appelons pour confirmer. Vous payez seulement à la réception.</p>
-      <div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><span>① Choisissez votre parfum</span><span>② Laissez votre numéro</span><span>③ Payez à la livraison</span></div>
+      <p class="lead">Remplissez le formulaire, nous vous appelons pour confirmer. Vous payez seulement à la réception.</p>
+      <ol class="steps">
+        <li><b>1</b>Choisissez votre parfum</li>
+        <li><b>2</b>Laissez votre numéro</li>
+        <li><b>3</b>Payez à la livraison</li>
+      </ol>
     </div>
-    <div class="box">
+    <div class="order-box box">
       {% if merci %}
       <div class="merci rise">
         <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
-        <h3 class="serif" style="margin:0;font-size:32px;font-weight:500">Merci !</h3>
-        <p style="margin:0;font-size:16px;color:#7A4552;line-height:1.6">Votre commande ({{ merci }}) est bien reçue. Nous vous appelons très vite pour la confirmer.</p>
-        <a href="/#commande" class="btn btn-line" style="padding:12px 22px;font-size:15px">Nouvelle commande</a>
+        <h3>Merci !</h3>
+        <p class="lead">Votre commande ({{ merci.get_parfum_display }} × {{ merci.quantite }}) est bien reçue. Nous vous appellerons très vite pour la confirmer.</p>
+        {% if merci.frais_livraison is None %}<p class="lead">Frais de livraison à confirmer par téléphone.</p>{% endif %}
+        <p class="merci-total">Total à payer à la livraison : {{ merci.total }} DA</p>
+        <a href="/#commande" class="btn btn-outline btn-block">Nouvelle commande</a>
       </div>
       {% else %}
       <form method="post" action="/">
         {% csrf_token %}
-        <input type="hidden" name="parfum" id="parfum" value="rouge">
-        <input type="hidden" name="quantite" id="quantite" value="1">
-        <div style="font-weight:700;font-size:15px">Votre parfum</div>
+        {{ form.parfum }}
+        {{ form.quantite }}
+        <div class="form-title">Votre parfum</div>
         <div class="pills">
           <button type="button" class="pill on" data-pill="rouge">Rose Mystik</button>
-          <button type="button" class="pill" data-pill="rose">Le Rose</button>
-          <button type="button" class="pill" data-pill="duo">Le Duo</button>
+          <button type="button" class="pill" data-pill="rose">Musc Tahara</button>
+          <button type="button" class="pill" data-pill="duo">Le Duo (Rose Mystik + Musc Tahara)</button>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-          <span style="font-weight:700;font-size:15px">Quantité</span>
+        {% for error in form.parfum.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        {% for error in form.quantite.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        <div class="qty-row">
+          <span class="form-title">Quantité</span>
           <div class="qty">
             <button type="button" id="moins" aria-label="Moins">−</button>
             <output id="qtyVal">1</output>
             <button type="button" id="plus" aria-label="Plus">+</button>
           </div>
         </div>
-        <label>Nom et prénom<input required name="nom" maxlength="100"></label>
-        <label>Téléphone<input required type="tel" name="tel" maxlength="20" placeholder="05 / 06 / 07 ..." pattern="0[5-7][0-9 ]{8,12}"></label>
-        <div class="row" style="gap:12px">
-          <label>Wilaya<input required name="wilaya" maxlength="50"></label>
-          <label>Commune<input required name="commune" maxlength="50"></label>
+        <label>{{ form.nom.label }}{{ form.nom }}{% for error in form.nom.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
+        <label>{{ form.tel.label }}{{ form.tel }}{% for error in form.tel.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
+        <div class="field-row">
+          <label>{{ form.wilaya.label }}{{ form.wilaya }}{% for error in form.wilaya.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
+          <label>{{ form.commune.label }}{{ form.commune }}{% for error in form.commune.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
         </div>
         <div class="summary"><span>Votre choix</span><b id="resume">Rose Mystik × 1</b></div>
-        <button type="submit" class="btn btn-red cta" style="padding:18px">Confirmer ma commande</button>
-        <span style="text-align:center;font-size:13px;color:#7A4552">Paiement à la livraison · aucun paiement en ligne</span>
+        <div class="delivery-options">
+          {% for radio in form.type_livraison %}
+          <label class="delivery-option">
+            {{ radio.tag }}
+            <span>{{ radio.choice_label }} · <strong data-fee-for="{{ radio.data.value }}">—</strong></span>
+          </label>
+          {% endfor %}
+        </div>
+        {% for error in form.type_livraison.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        <div class="order-recap" aria-live="polite">
+          <p><span>Prix des produits</span><strong id="prix-produits">0 DA</strong></p>
+          <p><span>Frais de livraison</span><strong id="frais-livraison">Choisissez une wilaya</strong></p>
+          <p class="grand-total"><span>TOTAL</span><strong id="total-commande">0 DA</strong></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block glow">Confirmer ma commande</button>
+        <span class="form-note">Paiement à la livraison · aucun paiement en ligne</span>
       </form>
       {% endif %}
     </div>
   </div>
 </section>
 
-<section id="faq" class="faq">
-  <h2 style="text-align:center;margin:0 0 36px">Questions fréquentes</h2>
-  <details open><summary>Comment je paie ?</summary><p>Vous payez en espèces au livreur, à la réception de votre colis. Aucun paiement en ligne.</p></details>
-  <details><summary>En combien de temps je reçois ma commande ?</summary><p>Comptez [X] jours selon votre wilaya. Nous vous appelons avant l’envoi pour confirmer.</p></details>
-  <details><summary>Le colis est-il discret ?</summary><p>Oui, le produit est envoyé dans un emballage neutre, sans mention du contenu.</p></details>
-  <details><summary>Quelle est la différence entre les deux ?</summary><p>Rose Mystik est le parfum envoûtant, le Rose est le parfum irrésistible. Même format de 30 ml, même qualité.</p></details>
+{{ communes|json_script:"communes-data" }}
+{{ shipping_rates|json_script:"shipping-rates" }}
+{{ prices|json_script:"product-prices" }}
+
+<!-- 8. Avantages -->
+<section id="pourquoi" class="section">
+  <div class="container features">
+    <div class="feature reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z M12 7v6 M9 10h6"/></svg></div><h3>Fabriqué en France</h3><p>Un produit d’origine, avec une formule pensée pour la zone intime.</p></div>
+    <div class="feature reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M9 12l2 2 4-4"/></svg></div><h3>Testé dermatologiquement</h3><p>Testé sous contrôle dermatologique, pour une utilisation en douceur.</p></div>
+    <div class="feature reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z M9 8V6a3 3 0 0 1 6 0v2"/></svg></div><h3>Format 30 ml</h3><p>Petit tube pratique qui se glisse dans le sac à main.</p></div>
+    <div class="feature reveal"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3z M16 10h3l2 3v4h-5 M7 20a1.5 1.5 0 1 0 0-.01 M17 20a1.5 1.5 0 1 0 0-.01"/></svg></div><h3>Paiement à la livraison</h3><p>Vous payez seulement quand vous recevez votre colis.</p></div>
+  </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <a href="#" class="logo"><b>213 Cosmetica</b></a>
-    <div class="row" style="gap:28px;font-size:15px"><span>WhatsApp : [NUMÉRO]</span><span>Instagram : [@COMPTE]</span><span>Facebook : [PAGE]</span></div>
+<!-- 9. FAQ -->
+<section id="faq" class="section">
+  <div class="container faq">
+    <div class="section-head reveal">
+      <span class="label">Vos questions</span>
+      <h2>Questions fréquentes</h2>
+    </div>
+    <details open><summary>Comment je paie ?</summary><p>Vous payez en espèces au livreur, à la réception de votre colis. Aucun paiement en ligne.</p></details>
+    <details><summary>En combien de temps je reçois ma commande ?</summary><p>Comptez [X] jours selon votre wilaya. Nous vous appelons avant l’envoi pour confirmer.</p></details>
+    <details><summary>Le colis est-il discret ?</summary><p>Oui, le produit est envoyé dans un emballage neutre, sans mention du contenu.</p></details>
+  </div>
+</section>
+</main>
+
+<!-- 10. Footer -->
+<footer class="footer scallop-top">
+  <div class="container">
+    <a href="#" class="logo">213 <span>Cosmetica</span></a>
+    <div class="footer-links"><span>WhatsApp : [NUMÉRO]</span><span>Instagram : [@COMPTE]</span><span>Facebook : [PAGE]</span></div>
+    <small>Gels parfumants intimes · Made in France · Paiement à la livraison</small>
   </div>
 </footer>
 
+<!-- Barre fixe (mobile uniquement) -->
+<div class="mbar" id="mbar">
+  <div class="mbar-price"><small>à partir de</small><b id="mbarPrice" data-da="{{ prices.rouge }}">{{ prices.rouge }} DA</b></div>
+  <a href="#commande" class="btn btn-primary">Commander</a>
+</div>
+
 <script>
   // Démarrage de la vidéo d'accueil (nécessaire sur iPhone)
-  window.addEventListener('load', () => {
+  (function () {
     const video = document.getElementById('videoAccueil');
     if (!video) return;
-    video.muted = true;
-    const p = video.play();
-    if (p) p.catch(() => {});
-  });
+    const start = () => { video.muted = true; const p = video.play(); if (p) p.catch(() => {}); };
+    start();
+    window.addEventListener('load', start);
+  })();
 
   // Choix du parfum, quantité et résumé
-  const noms = { rouge: 'Rose Mystik', rose: 'Le Rose', duo: 'Le Duo' };
-  let choix = 'rouge', qte = 1;
+  const noms = { rouge: 'Rose Mystik', rose: 'Musc Tahara', duo: 'Le Duo (Rose Mystik + Musc Tahara)' };
+  // Les champs cachés générés par Django s'appellent id="id_parfum" / id="id_quantite" :
+  // on les retrouve par leur nom pour que le choix soit bien envoyé avec la commande.
+  const parfumInput = document.querySelector('input[name="parfum"]');
+  const quantiteInput = document.querySelector('input[name="quantite"]');
+  let choix = parfumInput ? parfumInput.value : 'rouge';
+  let qte = quantiteInput ? Number(quantiteInput.value) || 1 : 1;
+  const communes = JSON.parse(document.getElementById('communes-data').textContent);
+  const shippingRates = JSON.parse(document.getElementById('shipping-rates').textContent);
+  const prices = JSON.parse(document.getElementById('product-prices').textContent);
+  const wilayaSelect = document.getElementById('id_wilaya');
+  const communeSelect = document.getElementById('id_commune');
+  let selectedCommune = communeSelect ? communeSelect.dataset.selected || '' : '';
+  const productPriceEl = document.getElementById('prix-produits');
+  const shippingFeeEl = document.getElementById('frais-livraison');
+  const orderTotalEl = document.getElementById('total-commande');
+  const deliveryInputs = document.querySelectorAll('input[name="type_livraison"]');
+  function formatDA(value) { return Number(value).toLocaleString('fr-FR') + ' DA'; }
+  function fillCommunes() {
+    const list = communes[wilayaSelect.value] || [];
+    communeSelect.innerHTML = '';
+    communeSelect.add(new Option(wilayaSelect.value ? 'Sélectionnez une commune' : "Choisissez d'abord la wilaya", ''));
+    list.forEach(name => communeSelect.add(new Option(name, name)));
+    communeSelect.disabled = !wilayaSelect.value;
+    if (selectedCommune && list.includes(selectedCommune)) communeSelect.value = selectedCommune;
+    selectedCommune = '';
+  }
+  function updateOrderTotal() {
+    if (!productPriceEl) return; // page "Merci" : pas de formulaire
+    const productsTotal = (Number(prices[choix]) || 0) * qte;
+    productPriceEl.textContent = formatDA(productsTotal);
+    const rates = shippingRates[wilayaSelect.value];
+    deliveryInputs.forEach(radio => {
+      const label = document.querySelector('[data-fee-for="' + radio.value + '"]');
+      const fee = rates ? rates[radio.value] : undefined;
+      radio.disabled = fee === null;
+      if (radio.disabled && radio.checked) deliveryInputs[0].checked = true;
+      label.textContent = fee == null ? (fee === null ? 'Indisponible' : 'À confirmer') : formatDA(fee);
+    });
+    const selected = document.querySelector('input[name="type_livraison"]:checked');
+    const fee = rates && selected ? rates[selected.value] : undefined;
+    shippingFeeEl.textContent = !wilayaSelect.value
+      ? 'Choisissez une wilaya'
+      : (fee == null ? 'À confirmer par téléphone' : formatDA(fee));
+    orderTotalEl.textContent = formatDA(productsTotal + (fee == null ? 0 : fee));
+  }
+  if (wilayaSelect) wilayaSelect.addEventListener('change', () => { fillCommunes(); updateOrderTotal(); });
+  deliveryInputs.forEach(radio => radio.addEventListener('change', updateOrderTotal));
   function maj() {
-    const p = document.getElementById('parfum');
-    if (!p) return; // page "Merci" : pas de formulaire
-    p.value = choix;
-    document.getElementById('quantite').value = qte;
+    if (!parfumInput) return; // page "Merci" : pas de formulaire
+    parfumInput.value = choix;
+    quantiteInput.value = qte;
     document.getElementById('qtyVal').textContent = qte;
     document.getElementById('resume').textContent = noms[choix] + ' × ' + qte;
     document.querySelectorAll('.pill').forEach(b => b.classList.toggle('on', b.dataset.pill === choix));
+    updateOrderTotal();
   }
   document.querySelectorAll('[data-pill]').forEach(b => b.addEventListener('click', () => { choix = b.dataset.pill; maj(); }));
   document.querySelectorAll('[data-choix]').forEach(a => a.addEventListener('click', () => { choix = a.dataset.choix; maj(); }));
   const plus = document.getElementById('plus'), moins = document.getElementById('moins');
   if (plus) plus.addEventListener('click', () => { qte = Math.min(10, qte + 1); maj(); });
   if (moins) moins.addEventListener('click', () => { qte = Math.max(1, qte - 1); maj(); });
+  if (communeSelect) fillCommunes();
+  maj();
+
+  // Prix affichés au format "8 800 DA" + prix minimum dans la barre mobile
+  document.querySelectorAll('[data-da]').forEach(el => { el.textContent = formatDA(el.dataset.da); });
+  const mbarPrice = document.getElementById('mbarPrice');
+  if (mbarPrice) mbarPrice.textContent = formatDA(Math.min(Number(prices.rouge), Number(prices.rose)));
+
+  // Barre mobile : cachée quand la section commande est visible
+  const mbar = document.getElementById('mbar');
+  const commande = document.getElementById('commande');
+  if (mbar && commande && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => mbar.classList.toggle('is-hidden', e.isIntersecting), { threshold: 0 }).observe(commande);
+  }
 
   // Apparition des sections au défilement
-  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } }), { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('on'));
+  }
 </script>
 </body>
 </html>

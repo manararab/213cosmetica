@@ -1,8 +1,10 @@
 from django.db import models
 
+from .shipping import DELIVERY_CHOICES, HOME
+
 
 class Commande(models.Model):
-    PARFUMS = [("rouge", "Rose Mystik"), ("rose", "Le Rose"), ("duo", "Le Duo")]
+    PARFUMS = [("rouge", "Rose Mystik"), ("rose", "Musc Tahara"), ("duo", "Le Duo (Rose Mystik + Musc Tahara)")]
 
     parfum = models.CharField(max_length=10, choices=PARFUMS)
     quantite = models.PositiveIntegerField(default=1)
@@ -10,6 +12,14 @@ class Commande(models.Model):
     telephone = models.CharField(max_length=20)
     wilaya = models.CharField(max_length=50)
     commune = models.CharField(max_length=50)
+    type_livraison = models.CharField(
+        max_length=10,
+        choices=DELIVERY_CHOICES,
+        default=HOME,
+    )
+    frais_livraison = models.PositiveIntegerField(null=True, blank=True)
+    prix_produits = models.PositiveIntegerField(default=0)
+    total = models.PositiveIntegerField(default=0)
     date = models.DateTimeField(auto_now_add=True)
     confirmee = models.BooleanField("Confirmée", default=False)
 

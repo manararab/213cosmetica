@@ -23,7 +23,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-tjssb)t_n_%c5@!l+f-#2$^*-)h#y1s4k3*0!swxc_8p18*4qv"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+import os
+DEBUG = os.environ.get("DJANGO_PRODUCTION") != "1"
 ALLOWED_HOSTS = ["cosmetica213.eu.pythonanywhere.com", "127.0.0.1", "localhost"]
 CSRF_TRUSTED_ORIGINS = ["https://*.trycloudflare.com"]
 
