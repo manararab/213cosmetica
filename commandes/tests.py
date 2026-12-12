@@ -1,10 +1,11 @@
 from django.contrib.auth import get_user_model
 from django.db.models import ProtectedError
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from .models import Commande, Produit
 
 
+@override_settings(SECURE_SSL_REDIRECT=False)  # les tests passent en http, même sur le serveur
 class CommandeTestCase(TestCase):
     # Les 3 produits (rouge, rose, duo) sont créés par la migration 0007.
     def setUp(self):

@@ -10,23 +10,54 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
+from django.core.management.utils import get_random_secret_key
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Tout ce qui change entre l'ordinateur et le serveur est lu dans le fichier .env
+# (voir .env.example).
+load_dotenv(BASE_DIR / ".env")
+
+
+def env_bool(nom, defaut):
+    valeur = os.environ.get(nom, "").strip().lower()
+    return valeur in ("true", "1", "yes", "oui") if valeur else defaut
+
+
+def env_liste(nom):
+    return [v.strip() for v in os.environ.get(nom, "").split(",") if v.strip()]
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-tjssb)t_n_%c5@!l+f-#2$^*-)h#y1s4k3*0!swxc_8p18*4qv"
-
 # SECURITY WARNING: don't run with debug turned on in production!
-import os
-DEBUG = os.environ.get("DJANGO_PRODUCTION") != "1"
-ALLOWED_HOSTS = ["cosmetica213.eu.pythonanywhere.com", "127.0.0.1", "localhost"]
-CSRF_TRUSTED_ORIGINS = ["https://*.trycloudflare.com"]
+DEBUG = env_bool("DEBUG", False)
+
+# SECURITY WARNING: keep the secret key used in production secret!
+SECRET_KEY = os.environ.get("SECRET_KEY", "").strip()
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured(
+            "SECRET_KEY manque : ajoutez-la dans le fichier .env (voir .env.example)."
+        )
+    SECRET_KEY = get_random_secret_key()  # clé temporaire, en local seulement
+
+ALLOWED_HOSTS = env_liste("ALLOWED_HOSTS")
+CSRF_TRUSTED_ORIGINS = env_liste("CSRF_TRUSTED_ORIGINS")
+
+# HTTPS : sur le serveur seulement, derrière Nginx.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
 
 
 # Application definition
