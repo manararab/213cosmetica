@@ -2,16 +2,20 @@ from django import forms
 from django.core.validators import RegexValidator
 
 from .communes import COMMUNES
-from .models import Commande
+from .models import Produit
 from .shipping import DESK, DELIVERY_CHOICES, HOME, SHIPPING_RATES
 from .wilayas import WILAYAS
 
 
 class CommandeForm(forms.Form):
-    parfum = forms.ChoiceField(
-        choices=Commande.PARFUMS,
+    # Seuls les produits actifs peuvent être commandés.
+    produit = forms.ModelChoiceField(
+        queryset=Produit.objects.filter(actif=True),
         widget=forms.HiddenInput(),
-        initial="rouge",
+        error_messages={
+            "required": "Choisissez un parfum.",
+            "invalid_choice": "Ce parfum n'est plus disponible.",
+        },
     )
     quantite = forms.IntegerField(
         min_value=1,

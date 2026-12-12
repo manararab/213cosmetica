@@ -129,3 +129,7 @@ MAILERS = {
 }
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Photos des produits ajoutées depuis l'admin
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

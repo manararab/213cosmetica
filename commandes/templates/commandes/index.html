@@ -355,7 +355,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
     </div>
     <div class="stats rise">
       <div class="stat"><b>30 ml</b><span>format sac</span></div>
-      <div class="stat"><b>2</b><span>parfums</span></div>
+      <div class="stat"><b>{{ parfums|length }}</b><span>parfum{{ parfums|length|pluralize }}</span></div>
       <div class="stat"><b>69</b><span>wilayas</span></div>
     </div>
   </div>
@@ -377,44 +377,36 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
       <h2>Choisissez votre parfum</h2>
     </div>
     <div class="cards">
-      <article class="card card--rouge reveal">
-        <div class="arch"><div class="arch-inner"><img src="{% static 'commandes/rose-mystik.png' %}" alt="Gel parfumant Rose Mystik, tube rouge" loading="lazy"></div></div>
+      {% for p in parfums %}
+      <article class="card {% cycle 'card--rouge' 'card--rose' %} reveal">
+        <div class="arch"><div class="arch-inner"><img src="{{ p.image_url }}" alt="Gel parfumant {{ p.nom }}" loading="lazy"></div></div>
         <div class="card-body">
-          <span class="label">L’envoûtante</span>
-          <h3>Rose Mystik</h3>
-          <p class="lead">Un parfum de rose intense et mystérieux, pour une sensation de fraîcheur qui dure.</p>
+          {% if p.slogan %}<span class="label">{{ p.slogan }}</span>{% endif %}
+          <h3>{{ p.nom }}</h3>
+          {% if p.description %}<p class="lead">{{ p.description }}</p>{% endif %}
           <div class="card-foot">
-            <span class="price" data-da="{{ prices.rouge }}">{{ prices.rouge }} DA</span>
-            <a href="#commande" class="btn btn-primary btn-block" data-choix="rouge">Commander</a>
+            <span class="price" data-da="{{ p.prix }}">{{ p.prix }} DA</span>
+            <a href="#commande" class="btn btn-primary btn-block" data-choix="{{ p.pk }}">Commander</a>
           </div>
         </div>
       </article>
-      <article class="card card--rose reveal">
-        <div class="arch"><div class="arch-inner"><img src="{% static 'commandes/musc-blanc.jpg' %}" alt="Gel parfumant Musc blanc Tahara, tube rose" loading="lazy"></div></div>
-        <div class="card-body">
-          <span class="label">L’irrésistible</span>
-          <h3>Musc blanc Tahara</h3>
-          <p class="lead">Une note douce et poudrée, légère et délicate, pour se sentir bien toute la journée.</p>
-          <div class="card-foot">
-            <span class="price" data-da="{{ prices.rose }}">{{ prices.rose }} DA</span>
-            <a href="#commande" class="btn btn-primary btn-block" data-choix="rose">Commander</a>
-          </div>
-        </div>
-      </article>
+      {% endfor %}
     </div>
 
+    {% for p in offres_duo %}
     <div class="duo reveal">
       <svg class="duo-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#star8"/></svg>
       <div>
         <span class="label">Offre duo</span>
-        <h3>Les deux parfums ensemble</h3>
-        <p>Un pour chaque humeur — Rose Mystik et Musc blanc Tahara.</p>
+        <h3>{{ p.slogan|default:p.nom }}</h3>
+        {% if p.description %}<p>{{ p.description }}</p>{% endif %}
       </div>
       <div class="duo-buy">
-        <span class="price" data-da="{{ prices.duo }}">{{ prices.duo }} DA</span>
-        <a href="#commande" class="btn btn-gold" data-choix="duo">Choisir le duo</a>
+        <span class="price" data-da="{{ p.prix }}">{{ p.prix }} DA</span>
+        <a href="#commande" class="btn btn-gold" data-choix="{{ p.pk }}">Choisir le duo</a>
       </div>
     </div>
+    {% endfor %}
   </div>
 </section>
 
@@ -437,7 +429,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
       <div class="merci rise">
         <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
         <h3>Merci !</h3>
-        <p class="lead">Votre commande ({{ merci.get_parfum_display }} × {{ merci.quantite }}) est bien reçue. Nous vous appellerons très vite pour la confirmer.</p>
+        <p class="lead">Votre commande ({{ merci.nom_produit }} × {{ merci.quantite }}) est bien reçue. Nous vous appellerons très vite pour la confirmer.</p>
         {% if merci.frais_livraison is None %}<p class="lead">Frais de livraison à confirmer par téléphone.</p>{% endif %}
         <p class="merci-total">Total à payer à la livraison : {{ merci.total }} DA</p>
         <a href="/#commande" class="btn btn-outline btn-block">Nouvelle commande</a>
@@ -445,15 +437,17 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
       {% else %}
       <form method="post" action="/">
         {% csrf_token %}
-        {{ form.parfum }}
+        {{ form.produit }}
         {{ form.quantite }}
         <div class="form-title">Votre parfum</div>
         <div class="pills">
-          <button type="button" class="pill on" data-pill="rouge">Rose Mystik</button>
-          <button type="button" class="pill" data-pill="rose">Musc blanc Tahara</button>
-          <button type="button" class="pill" data-pill="duo">Le Duo (Rose Mystik + Musc blanc Tahara)</button>
+          {% for p in choix_produits %}
+          <button type="button" class="pill{% if forloop.first %} on{% endif %}" data-pill="{{ p.pk }}">{{ p.nom }}</button>
+          {% empty %}
+          <span class="field-error">Aucun parfum disponible pour le moment.</span>
+          {% endfor %}
         </div>
-        {% for error in form.parfum.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+        {% for error in form.produit.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
         {% for error in form.quantite.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
         <div class="qty-row">
           <span class="form-title">Quantité</span>
@@ -469,7 +463,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
           <label>{{ form.wilaya.label }}{{ form.wilaya }}{% for error in form.wilaya.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
           <label>{{ form.commune.label }}{{ form.commune }}{% for error in form.commune.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</label>
         </div>
-        <div class="summary"><span>Votre choix</span><b id="resume">Rose Mystik × 1</b></div>
+        <div class="summary"><span>Votre choix</span><b id="resume">{{ choix_produits.0.nom|default:"—" }} × 1</b></div>
         <div class="delivery-options">
           {% for radio in form.type_livraison %}
           <label class="delivery-option">
@@ -494,7 +488,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
 
 {{ communes|json_script:"communes-data" }}
 {{ shipping_rates|json_script:"shipping-rates" }}
-{{ prices|json_script:"product-prices" }}
+{{ produits_js|json_script:"produits-data" }}
 
 <!-- 8. Avantages -->
 <section id="pourquoi" class="section">
@@ -530,10 +524,12 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
 </footer>
 
 <!-- Barre fixe (mobile uniquement) -->
+{% if prix_min %}
 <div class="mbar" id="mbar">
-  <div class="mbar-price"><small>à partir de</small><b id="mbarPrice" data-da="{{ prices.rouge }}">{{ prices.rouge }} DA</b></div>
+  <div class="mbar-price"><small>à partir de</small><b id="mbarPrice" data-da="{{ prix_min }}">{{ prix_min }} DA</b></div>
   <a href="#commande" class="btn btn-primary">Commander</a>
 </div>
+{% endif %}
 
 <script>
   // Démarrage de la vidéo d'accueil (nécessaire sur iPhone)
@@ -546,16 +542,18 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
   })();
 
   // Choix du parfum, quantité et résumé
-  const noms = { rouge: 'Rose Mystik', rose: 'Musc blanc Tahara', duo: 'Le Duo (Rose Mystik + Musc blanc Tahara)' };
-  // Les champs cachés générés par Django s'appellent id="id_parfum" / id="id_quantite" :
+  // Noms et prix des produits actifs, fournis par Django : { id: { nom, prix } }
+  const produits = JSON.parse(document.getElementById('produits-data').textContent);
+  // Les champs cachés générés par Django s'appellent id="id_produit" / id="id_quantite" :
   // on les retrouve par leur nom pour que le choix soit bien envoyé avec la commande.
-  const parfumInput = document.querySelector('input[name="parfum"]');
+  const produitInput = document.querySelector('input[name="produit"]');
   const quantiteInput = document.querySelector('input[name="quantite"]');
-  let choix = parfumInput ? parfumInput.value : 'rouge';
+  const premierBouton = document.querySelector('[data-pill]');
+  let choix = produitInput ? produitInput.value : '';
+  if (!produits[choix]) choix = premierBouton ? premierBouton.dataset.pill : '';
   let qte = quantiteInput ? Number(quantiteInput.value) || 1 : 1;
   const communes = JSON.parse(document.getElementById('communes-data').textContent);
   const shippingRates = JSON.parse(document.getElementById('shipping-rates').textContent);
-  const prices = JSON.parse(document.getElementById('product-prices').textContent);
   const wilayaSelect = document.getElementById('id_wilaya');
   const communeSelect = document.getElementById('id_commune');
   let selectedCommune = communeSelect ? communeSelect.dataset.selected || '' : '';
@@ -575,7 +573,7 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
   }
   function updateOrderTotal() {
     if (!productPriceEl) return; // page "Merci" : pas de formulaire
-    const productsTotal = (Number(prices[choix]) || 0) * qte;
+    const productsTotal = (produits[choix] ? produits[choix].prix : 0) * qte;
     productPriceEl.textContent = formatDA(productsTotal);
     const rates = shippingRates[wilayaSelect.value];
     deliveryInputs.forEach(radio => {
@@ -595,11 +593,11 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
   if (wilayaSelect) wilayaSelect.addEventListener('change', () => { fillCommunes(); updateOrderTotal(); });
   deliveryInputs.forEach(radio => radio.addEventListener('change', updateOrderTotal));
   function maj() {
-    if (!parfumInput) return; // page "Merci" : pas de formulaire
-    parfumInput.value = choix;
+    if (!produitInput) return; // page "Merci" : pas de formulaire
+    produitInput.value = choix;
     quantiteInput.value = qte;
     document.getElementById('qtyVal').textContent = qte;
-    document.getElementById('resume').textContent = noms[choix] + ' × ' + qte;
+    document.getElementById('resume').textContent = (produits[choix] ? produits[choix].nom : '—') + ' × ' + qte;
     document.querySelectorAll('.pill').forEach(b => b.classList.toggle('on', b.dataset.pill === choix));
     updateOrderTotal();
   }
@@ -611,10 +609,8 @@ details p{padding:0 var(--s3) var(--s3);font-size:15px;color:var(--muted)}
   if (communeSelect) fillCommunes();
   maj();
 
-  // Prix affichés au format "8 800 DA" + prix minimum dans la barre mobile
+  // Prix affichés au format "8 800 DA"
   document.querySelectorAll('[data-da]').forEach(el => { el.textContent = formatDA(el.dataset.da); });
-  const mbarPrice = document.getElementById('mbarPrice');
-  if (mbarPrice) mbarPrice.textContent = formatDA(Math.min(Number(prices.rouge), Number(prices.rose)));
 
   // Barre mobile : cachée quand la section commande est visible
   const mbar = document.getElementById('mbar');
